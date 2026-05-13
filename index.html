@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AWS AIP-C01 模拟考试</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">AIP</div>
+          <div>
+            <h1>AWS AIP-C01</h1>
+            <p>本地模拟考试</p>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span id="answeredCount">0</span>
+            <small>已答</small>
+          </div>
+          <div>
+            <span id="flaggedCount">0</span>
+            <small>标记</small>
+          </div>
+          <div>
+            <span id="timer">00:00:00</span>
+            <small>用时</small>
+          </div>
+        </div>
+
+        <div class="mode-row" role="group" aria-label="考试模式">
+          <button id="practiceMode" class="mode-btn active" type="button">练习</button>
+          <button id="examMode" class="mode-btn" type="button">考试</button>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all" type="button">全部</button>
+          <button class="filter-btn" data-filter="unanswered" type="button">未答</button>
+          <button class="filter-btn" data-filter="flagged" type="button">标记</button>
+          <button class="filter-btn" data-filter="wrong" type="button">错题</button>
+        </div>
+
+        <div id="questionGrid" class="question-grid" aria-label="题目导航"></div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div>
+            <div id="category" class="category"></div>
+            <h2 id="questionTitle"></h2>
+          </div>
+          <div class="top-actions">
+            <button id="flagBtn" class="icon-btn" type="button" title="标记题目">⚑</button>
+            <button id="resetBtn" class="ghost-btn" type="button">重置</button>
+            <button id="submitBtn" class="primary-btn" type="button">交卷</button>
+          </div>
+        </header>
+
+        <section class="question-area">
+          <p id="stem" class="stem"></p>
+          <div id="options" class="options"></div>
+          <div id="feedback" class="feedback hidden"></div>
+        </section>
+
+        <footer class="bottom-nav">
+          <button id="prevBtn" class="nav-btn" type="button">← 上一题</button>
+          <button id="checkBtn" class="primary-btn" type="button">查看答案</button>
+          <button id="nextBtn" class="nav-btn" type="button">下一题 →</button>
+        </footer>
+      </main>
+    </div>
+
+    <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <div class="modal-panel">
+        <h2 id="resultTitle">考试结果</h2>
+        <div id="scoreLine" class="score-line"></div>
+        <div id="resultDetail" class="result-detail"></div>
+        <div class="modal-actions">
+          <button id="reviewWrongBtn" class="ghost-btn" type="button">查看错题</button>
+          <button id="closeModalBtn" class="primary-btn" type="button">继续练习</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./questions.sample.js"></script>
+    <script src="./questions.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+__pycache__/
+.DS_Store
+
+# Private/local exam materials. Do not publish copyrighted or proprietary banks.
+source.pdf
+extracted.txt
+questions.js
+parse_pdf.py
+generate_zh_explanations.py
+
